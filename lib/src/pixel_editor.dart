@@ -18,12 +18,12 @@ class PixelToolbarItem {
   }) : divider = false;
 
   const PixelToolbarItem.divider()
-      : icon = null,
-        label = null,
-        tooltip = null,
-        active = false,
-        onTap = null,
-        divider = true;
+    : icon = null,
+      label = null,
+      tooltip = null,
+      active = false,
+      onTap = null,
+      divider = true;
 
   final List<String>? icon;
   final String? label;
@@ -109,7 +109,11 @@ class _ToolbarCellState extends State<_ToolbarCell> {
     );
 
     if (item.tooltip == null) return cell;
-    return Tooltip(message: item.tooltip!, waitDuration: const Duration(milliseconds: 400), child: cell);
+    return Tooltip(
+      message: item.tooltip!,
+      waitDuration: const Duration(milliseconds: 400),
+      child: cell,
+    );
   }
 }
 
@@ -162,7 +166,9 @@ class PixelSlashMenu extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     query.isEmpty ? '插入…' : '/$query',
-                    style: t.meta.copyWith(color: query.isEmpty ? p.textDim : p.text),
+                    style: t.meta.copyWith(
+                      color: query.isEmpty ? p.textDim : p.text,
+                    ),
                   ),
                 ],
               ),
@@ -189,11 +195,16 @@ class PixelSlashMenu extends StatelessWidget {
                     Expanded(
                       child: Text(
                         items[i].label,
-                        style: t.meta.copyWith(color: i == active ? p.accent : p.text),
+                        style: t.meta.copyWith(
+                          color: i == active ? p.accent : p.text,
+                        ),
                       ),
                     ),
                     if (items[i].hint != null)
-                      Text(items[i].hint!, style: t.meta.copyWith(color: p.textDim)),
+                      Text(
+                        items[i].hint!,
+                        style: t.meta.copyWith(color: p.textDim),
+                      ),
                   ],
                 ),
               ),
@@ -291,7 +302,9 @@ class PixelTagPicker extends StatelessWidget {
               height: 18,
               padding: const EdgeInsets.symmetric(horizontal: 5),
               decoration: BoxDecoration(
-                color: selected.contains(tag) ? c.withValues(alpha: 0.22) : null,
+                color: selected.contains(tag)
+                    ? c.withValues(alpha: 0.22)
+                    : null,
                 border: Border.all(
                   color: selected.contains(tag) ? c : p.borderSoft,
                   width: 1,
@@ -320,7 +333,9 @@ class PixelTagPicker extends StatelessWidget {
             child: Container(
               height: 18,
               padding: const EdgeInsets.symmetric(horizontal: 5),
-              decoration: BoxDecoration(border: Border.all(color: p.borderSoft, width: 1)),
+              decoration: BoxDecoration(
+                border: Border.all(color: p.borderSoft, width: 1),
+              ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [

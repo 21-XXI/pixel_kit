@@ -5,7 +5,10 @@ import 'package:pixel_kit/kit.dart';
 
 /// 插件全链路：JSON 往返 → 装 → 持久化 → 重启恢复 → 卸 → 回落。
 void main() {
-  Map<String, Object?> sampleJson({String id = 'user-moss', String accent = '#4C7A4A'}) {
+  Map<String, Object?> sampleJson({
+    String id = 'user-moss',
+    String accent = '#4C7A4A',
+  }) {
     final base = PixelThemePlugin(
       spec: PixelThemes.paper,
       author: '测试',
@@ -30,10 +33,7 @@ void main() {
       expect(again.description, src.description);
       expect(again.spec.edge, src.spec.edge);
       expect(again.spec.devicePixelsPerArt, src.spec.devicePixelsPerArt);
-      expect(
-        again.toJson()['colors'],
-        src.toJson()['colors'],
-      );
+      expect(again.toJson()['colors'], src.toJson()['colors']);
     });
 
     test('色值不合法、id 不合法、schema 过高都要被拒且给出原因', () {
@@ -144,14 +144,16 @@ void main() {
     });
 
     test('坏配置不挡启动：忽略坏条目，其余正常恢复', () async {
-      await store.write(jsonEncode({
-        'schema': 1,
-        'active': 'user-good',
-        'plugins': [
-          sampleJson(id: 'user-good'),
-          {'id': 'no-colors', 'name': '坏的'},
-        ],
-      }));
+      await store.write(
+        jsonEncode({
+          'schema': 1,
+          'active': 'user-good',
+          'plugins': [
+            sampleJson(id: 'user-good'),
+            {'id': 'no-colors', 'name': '坏的'},
+          ],
+        }),
+      );
       final m = PixelThemeManager(store: store);
       await m.load();
       expect(m.installed.map((p) => p.id), ['user-good']);

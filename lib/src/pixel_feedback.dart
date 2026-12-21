@@ -56,7 +56,8 @@ class _PixelSkeletonState extends State<PixelSkeleton> {
   @override
   Widget build(BuildContext context) {
     final p = PixelTheme.paletteOf(context);
-    final base = widget.color ??
+    final base =
+        widget.color ??
         (_dim ? p.borderSoft : (p.isDark ? p.bg2 : p.borderSoft));
     final alt = _dim ? p.bg2 : p.borderSoft;
     return LayoutBuilder(
@@ -131,7 +132,9 @@ class _PixelLoaderState extends State<PixelLoader> {
       children: [
         for (var i = 0; i < widget.cells; i++)
           Padding(
-            padding: EdgeInsets.only(right: i == widget.cells - 1 ? 0 : widget.gap),
+            padding: EdgeInsets.only(
+              right: i == widget.cells - 1 ? 0 : widget.gap,
+            ),
             child: SizedBox(
               width: widget.cell,
               height: widget.cell,

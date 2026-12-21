@@ -5,8 +5,10 @@ import 'theme_store_base.dart';
 class FileThemeStore implements PixelThemeStore {
   FileThemeStore(String path);
 
-  factory FileThemeStore.appData({String app = 'mdiary', String file = 'theme_plugins.json'}) =>
-      FileThemeStore('$app/$file');
+  factory FileThemeStore.appData({
+    String app = 'mdiary',
+    String file = 'theme_plugins.json',
+  }) => FileThemeStore('$app/$file');
 
   String get path => '<unsupported>';
 

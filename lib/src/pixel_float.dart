@@ -45,7 +45,12 @@ class PixelDialog extends StatelessWidget {
     double width = 320,
   }) {
     PixelOverlay.of(context).showCenter(
-      PixelDialog(title: title, message: message, actions: actions, width: width),
+      PixelDialog(
+        title: title,
+        message: message,
+        actions: actions,
+        width: width,
+      ),
       tag: 'dialog',
     );
   }
@@ -69,14 +74,22 @@ class PixelDialog extends StatelessWidget {
           children: [
             Row(
               children: [
-                SizedBox(width: 3, height: 3, child: ColoredBox(color: p.accent)),
+                SizedBox(
+                  width: 3,
+                  height: 3,
+                  child: ColoredBox(color: p.accent),
+                ),
                 const SizedBox(width: 6),
                 Expanded(child: Text(title, style: t.label)),
                 GestureDetector(
                   onTap: () => host.hide(tag: 'dialog'),
                   child: Padding(
                     padding: const EdgeInsets.only(left: 6),
-                    child: PixelIcon(PixelIcons.close, size: 12, color: p.textDim),
+                    child: PixelIcon(
+                      PixelIcons.close,
+                      size: 12,
+                      color: p.textDim,
+                    ),
                   ),
                 ),
               ],
@@ -129,13 +142,13 @@ class PixelMenuItem {
   }) : divider = false;
 
   const PixelMenuItem.divider()
-      : label = '',
-        icon = null,
-        shortcut = null,
-        onTap = null,
-        danger = false,
-        enabled = false,
-        divider = true;
+    : label = '',
+      icon = null,
+      shortcut = null,
+      onTap = null,
+      danger = false,
+      enabled = false,
+      divider = true;
 
   final String label;
   final List<String>? icon;
@@ -170,7 +183,10 @@ class PixelContextMenu extends StatelessWidget {
     final at = host.localOf(anchor);
     final size = host.sizeOf(anchor);
     host.showAt(
-      Offset(alignRight ? at.dx + size.width - width : at.dx, at.dy + size.height + 2),
+      Offset(
+        alignRight ? at.dx + size.width - width : at.dx,
+        at.dy + size.height + 2,
+      ),
       PixelContextMenu(items: items, width: width),
       tag: 'menu',
     );
@@ -347,7 +363,11 @@ class _ToastBodyState extends State<_ToastBody> {
 
   @override
   Widget build(BuildContext context) {
-    return PixelToastBar(message: widget.message, tone: widget.tone, icon: widget.icon);
+    return PixelToastBar(
+      message: widget.message,
+      tone: widget.tone,
+      icon: widget.icon,
+    );
   }
 }
 

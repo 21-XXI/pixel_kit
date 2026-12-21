@@ -75,6 +75,11 @@ void main() {
 
   test('appData 拼出的是 <app>/theme_plugins.json', () {
     final store = FileThemeStore.appData(app: 'MDiaryPixelKit');
-    expect(store.path.endsWith('MDiaryPixelKit${Platform.pathSeparator}theme_plugins.json'), isTrue);
+    expect(
+      store.path.endsWith(
+        'MDiaryPixelKit${Platform.pathSeparator}theme_plugins.json',
+      ),
+      isTrue,
+    );
   });
 }

@@ -36,14 +36,17 @@ class PixelThemePlugin {
   String get name => spec.name;
   bool get isDark => spec.isDark;
 
-  PixelThemePlugin copyWith({String? source, String? author, String? description}) =>
-      PixelThemePlugin(
-        schema: schema,
-        spec: spec,
-        author: author ?? this.author,
-        description: description ?? this.description,
-        source: source ?? this.source,
-      );
+  PixelThemePlugin copyWith({
+    String? source,
+    String? author,
+    String? description,
+  }) => PixelThemePlugin(
+    schema: schema,
+    spec: spec,
+    author: author ?? this.author,
+    description: description ?? this.description,
+    source: source ?? this.source,
+  );
 
   Map<String, Object?> toJson() => {
     'schema': schema,
@@ -83,7 +86,9 @@ class PixelThemePlugin {
 
     final schema = (json['schema'] as num?)?.toInt() ?? 1;
     if (schema > supportedSchema) {
-      return PixelThemeParseResult.fail('插件 schema=$schema，本库只认到 $supportedSchema');
+      return PixelThemeParseResult.fail(
+        '插件 schema=$schema，本库只认到 $supportedSchema',
+      );
     }
 
     final id = json['id'];
@@ -118,7 +123,8 @@ class PixelThemePlugin {
       return PixelThemeParseResult.fail('devicePixelsPerArt 只能 1–3：$dpa');
     }
 
-    final isDark = json['isDark'] as bool? ??
+    final isDark =
+        json['isDark'] as bool? ??
         // 没写就按底色亮度猜，猜错也只是「深色标记」不对，不影响出图
         _luminance(parsed['bg1']!) < 0.35;
 
@@ -160,7 +166,10 @@ class PixelThemePlugin {
   }
 
   /// 解析一个包：既支持单插件对象，也支持 `pixel_tokens.json` 那种 `{"themes":[...]}`。
-  static List<PixelThemeParseResult> parseBundle(Object? raw, {String source = 'user'}) {
+  static List<PixelThemeParseResult> parseBundle(
+    Object? raw, {
+    String source = 'user',
+  }) {
     if (raw is Map && raw['themes'] is List) {
       return (raw['themes'] as List)
           .map((e) => parse(e, source: source))

@@ -34,7 +34,8 @@ class PixelScrollbar extends StatefulWidget {
 
 class _PixelScrollbarState extends State<PixelScrollbar> {
   ScrollController? _internal;
-  ScrollController get _c => widget.controller ?? (_internal ??= ScrollController());
+  ScrollController get _c =>
+      widget.controller ?? (_internal ??= ScrollController());
 
   double _extent = 0;
   double _offset = 0;
@@ -70,7 +71,9 @@ class _PixelScrollbarState extends State<PixelScrollbar> {
     final p = _c.position;
     if (!p.hasContentDimensions) return;
     final max = p.maxScrollExtent;
-    if (max == _extent && p.pixels == _offset && p.viewportDimension == _viewport) {
+    if (max == _extent &&
+        p.pixels == _offset &&
+        p.viewportDimension == _viewport) {
       return;
     }
     setState(() {
@@ -122,11 +125,15 @@ class _PixelScrollbarState extends State<PixelScrollbar> {
                     onVerticalDragEnd: (_) => setState(() => _drag = false),
                     onVerticalDragUpdate: (d) {
                       final per = _extent / math.max(1.0, maxTop);
-                      _c.jumpTo((_c.offset + d.delta.dy * per).clamp(0.0, _extent));
+                      _c.jumpTo(
+                        (_c.offset + d.delta.dy * per).clamp(0.0, _extent),
+                      );
                     },
                     onTapDown: (d) {
-                      final f = ((d.localPosition.dy - thumbH / 2) / math.max(1.0, maxTop))
-                          .clamp(0.0, 1.0);
+                      final f =
+                          ((d.localPosition.dy - thumbH / 2) /
+                                  math.max(1.0, maxTop))
+                              .clamp(0.0, 1.0);
                       _jumpToFraction(f);
                     },
                     child: Align(
@@ -244,9 +251,7 @@ class _PixelTextFieldState extends State<PixelTextField> {
     final multi = widget.maxLines != 1;
     final borderColor = !widget.enabled
         ? p.borderSoft
-        : (widget.error != null
-              ? p.red
-              : (_focused ? p.accent : p.borderSoft));
+        : (widget.error != null ? p.red : (_focused ? p.accent : p.borderSoft));
 
     final field = TextField(
       controller: widget.controller,
@@ -272,10 +277,7 @@ class _PixelTextFieldState extends State<PixelTextField> {
       fill: widget.enabled ? p.bg2 : p.bg1,
       border: borderColor,
       corner: 2,
-      padding: EdgeInsets.symmetric(
-        horizontal: 6,
-        vertical: multi ? 5 : 0,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 6, vertical: multi ? 5 : 0),
       child: multi
           ? field
           : SizedBox(
@@ -284,7 +286,10 @@ class _PixelTextFieldState extends State<PixelTextField> {
             ),
     );
 
-    if (!multi && widget.error == null && widget.helper == null && !widget.showCount) {
+    if (!multi &&
+        widget.error == null &&
+        widget.helper == null &&
+        !widget.showCount) {
       return SizedBox(height: widget.height ?? 24, child: box);
     }
     if (!multi) {
@@ -329,7 +334,6 @@ class _PixelTextFieldState extends State<PixelTextField> {
       ],
     );
   }
-
 }
 
 // ---------------------------------------------------------------- 表单行
@@ -383,9 +387,7 @@ class PixelFormRow extends StatelessWidget {
             padding: const EdgeInsets.only(top: 3),
             child: Text(
               error ?? hint!,
-              style: t.meta.copyWith(
-                color: error != null ? p.red : p.textDim,
-              ),
+              style: t.meta.copyWith(color: error != null ? p.red : p.textDim),
             ),
           ),
       ],
@@ -484,11 +486,7 @@ enum PixelBadgeTone { accent, neutral, gold, green, red }
 
 /// 角标：1–2 位数（超过 99 显示 99+），方角，无阴影。
 class PixelBadge extends StatelessWidget {
-  const PixelBadge(
-    this.label, {
-    super.key,
-    this.tone = PixelBadgeTone.accent,
-  });
+  const PixelBadge(this.label, {super.key, this.tone = PixelBadgeTone.accent});
 
   final String label;
   final PixelBadgeTone tone;
@@ -548,7 +546,11 @@ class PixelStatusDot extends StatelessWidget {
       PixelStatus.away => p.gold,
       PixelStatus.offline => p.textDim,
     };
-    final dot = SizedBox(width: size, height: size, child: ColoredBox(color: c));
+    final dot = SizedBox(
+      width: size,
+      height: size,
+      child: ColoredBox(color: c),
+    );
     if (label == null) return dot;
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -638,9 +640,7 @@ class _PixelMenuBarState extends State<PixelMenuBar> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   alignment: Alignment.center,
-                  color: _open == i
-                      ? p.accent
-                      : (_hover == i ? p.bg2 : null),
+                  color: _open == i ? p.accent : (_hover == i ? p.bg2 : null),
                   child: Text(
                     widget.menus[i].label,
                     style: _open == i ? t.onAccentLabel : t.labelWeak,
@@ -697,7 +697,12 @@ class PixelPagination extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _cell(context, '‹', enabled: page > 1, onTap: () => onChanged(page - 1)),
+        _cell(
+          context,
+          '‹',
+          enabled: page > 1,
+          onTap: () => onChanged(page - 1),
+        ),
         for (final s in slots)
           if (s == null)
             Padding(

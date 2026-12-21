@@ -47,7 +47,10 @@ void main() {
   test('注册的主题能真的画出来（控件取色不报错）', () {
     PixelThemes.register(ocean);
     // 用一个最小子树验证：PixelTheme 注入 + 控件取色链路通
-    const child = PixelBox(fill: Colors.black, child: SizedBox(width: 4, height: 4));
+    const child = PixelBox(
+      fill: Colors.black,
+      child: SizedBox(width: 4, height: 4),
+    );
     expect(
       () => PixelCanvas(spec: PixelThemes.byId('user-ocean'), child: child),
       returnsNormally,

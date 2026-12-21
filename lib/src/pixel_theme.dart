@@ -370,11 +370,7 @@ class PixelTheme extends InheritedWidget {
 /// 所以无论系统缩放是 100% / 125% / 150%，1px 描边都正好落在整数设备像素上，
 /// 鼠标也不会落在半像素上；而虚拟分辨率只跟物理分辨率有关，跟 DPI 无关。
 class PixelCanvas extends StatelessWidget {
-  const PixelCanvas({
-    super.key,
-    required this.child,
-    required this.spec,
-  });
+  const PixelCanvas({super.key, required this.child, required this.spec});
 
   final Widget child;
 

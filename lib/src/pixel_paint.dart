@@ -475,7 +475,10 @@ class PixelIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       size: Size(size, size),
-      painter: _PixelIconPainter(art, color ?? PixelTheme.paletteOf(context).text),
+      painter: _PixelIconPainter(
+        art,
+        color ?? PixelTheme.paletteOf(context).text,
+      ),
     );
   }
 }
@@ -520,8 +523,12 @@ class PixelDotsPainter extends CustomPainter {
       for (var x = 0; x < row.length; x++) {
         if (row[x] == '#') {
           canvas.drawRect(
-            Rect.fromLTWH((x * scale).toDouble(), (y * scale).toDouble(),
-                scale.toDouble(), scale.toDouble()),
+            Rect.fromLTWH(
+              (x * scale).toDouble(),
+              (y * scale).toDouble(),
+              scale.toDouble(),
+              scale.toDouble(),
+            ),
             paint,
           );
         }

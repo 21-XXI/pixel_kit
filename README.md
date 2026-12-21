@@ -5,6 +5,7 @@
 [![version](https://img.shields.io/badge/version-1.0.0-brightgreen)]()
 [![deps](https://img.shields.io/badge/dependencies-none-blue)]()
 [![platform](https://img.shields.io/badge/platform-flutter-54c5f8)]()
+[![CI](https://github.com/21-XXI/pixel_kit/actions/workflows/ci.yml/badge.svg)](https://github.com/21-XXI/pixel_kit/actions/workflows/ci.yml)
 
 三句话：
 

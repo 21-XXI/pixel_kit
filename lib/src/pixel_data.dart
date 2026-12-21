@@ -10,7 +10,12 @@ import 'pixel_theme.dart';
 // ────────────────────────────── 表格 ──────────────────────────────
 
 class PixelTableColumn {
-  const PixelTableColumn(this.label, {this.flex = 1, this.numeric = false, this.sortable = false});
+  const PixelTableColumn(
+    this.label, {
+    this.flex = 1,
+    this.numeric = false,
+    this.sortable = false,
+  });
 
   final String label;
   final int flex;
@@ -63,33 +68,37 @@ class PixelTable extends StatelessWidget {
                 Expanded(
                   flex: columns[i].flex,
                   child: Padding(
-                    padding: EdgeInsets.only(right: i == columns.length - 1 ? 0 : 10),
-                    child: MouseRegion(
-                    cursor: columns[i].sortable
-                        ? SystemMouseCursors.click
-                        : SystemMouseCursors.basic,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: columns[i].sortable && onSort != null ? () => onSort!(i) : null,
-                      child: Row(
-                        mainAxisAlignment: columns[i].numeric
-                            ? MainAxisAlignment.end
-                            : MainAxisAlignment.start,
-                        children: [
-                          Text(
-                            columns[i].label,
-                            style: t.meta.copyWith(color: p.textWeak),
-                          ),
-                          if (sortIndex == i) ...[
-                            const SizedBox(width: 3),
-                            Text(
-                              ascending ? '▲' : '▼',
-                              style: t.meta.copyWith(color: p.accent),
-                            ),
-                          ],
-                        ],
-                      ),
+                    padding: EdgeInsets.only(
+                      right: i == columns.length - 1 ? 0 : 10,
                     ),
+                    child: MouseRegion(
+                      cursor: columns[i].sortable
+                          ? SystemMouseCursors.click
+                          : SystemMouseCursors.basic,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: columns[i].sortable && onSort != null
+                            ? () => onSort!(i)
+                            : null,
+                        child: Row(
+                          mainAxisAlignment: columns[i].numeric
+                              ? MainAxisAlignment.end
+                              : MainAxisAlignment.start,
+                          children: [
+                            Text(
+                              columns[i].label,
+                              style: t.meta.copyWith(color: p.textWeak),
+                            ),
+                            if (sortIndex == i) ...[
+                              const SizedBox(width: 3),
+                              Text(
+                                ascending ? '▲' : '▼',
+                                style: t.meta.copyWith(color: p.accent),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -108,9 +117,13 @@ class PixelTable extends StatelessWidget {
                 Expanded(
                   flex: columns[c].flex,
                   child: Align(
-                    alignment: columns[c].numeric ? Alignment.centerRight : Alignment.centerLeft,
+                    alignment: columns[c].numeric
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(right: c == columns.length - 1 ? 0 : 10),
+                      padding: EdgeInsets.only(
+                        right: c == columns.length - 1 ? 0 : 10,
+                      ),
                       child: Text(
                         c < rows[r].length ? rows[r][c] : '',
                         maxLines: 1,
@@ -157,13 +170,15 @@ class _RowState extends State<_Row> {
     final fill = widget.selected
         ? p.accentWeak
         : (_hover && widget.onTap != null
-            ? p.bg1
-            : (widget.zebra ? p.bg1.withValues(alpha: 0.55) : null));
+              ? p.bg1
+              : (widget.zebra ? p.bg1.withValues(alpha: 0.55) : null));
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
-      cursor: widget.onTap == null ? SystemMouseCursors.basic : SystemMouseCursors.click,
+      cursor: widget.onTap == null
+          ? SystemMouseCursors.basic
+          : SystemMouseCursors.click,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
@@ -317,7 +332,9 @@ class _TreeRowState extends State<_TreeRow> {
                         onTap: widget.onToggle,
                         child: Center(
                           child: PixelIcon(
-                            widget.open ? PixelIcons.chevronDown : PixelIcons.chevronRight,
+                            widget.open
+                                ? PixelIcons.chevronDown
+                                : PixelIcons.chevronRight,
                             size: 12,
                             color: p.textDim,
                           ),
@@ -326,7 +343,11 @@ class _TreeRowState extends State<_TreeRow> {
               ),
               const SizedBox(width: 2),
               if (node.icon != null) ...[
-                PixelIcon(node.icon!, size: 12, color: node.selected ? p.accent : p.textWeak),
+                PixelIcon(
+                  node.icon!,
+                  size: 12,
+                  color: node.selected ? p.accent : p.textWeak,
+                ),
                 const SizedBox(width: 5),
               ],
               Expanded(
@@ -351,7 +372,12 @@ class _TreeRowState extends State<_TreeRow> {
 // ────────────────────────────── 时间轴 ──────────────────────────────
 
 class PixelTimelineItem {
-  const PixelTimelineItem(this.time, this.title, {this.detail, this.active = false});
+  const PixelTimelineItem(
+    this.time,
+    this.title, {
+    this.detail,
+    this.active = false,
+  });
 
   final String time;
   final String title;
@@ -383,7 +409,10 @@ class PixelTimeline extends StatelessWidget {
                   width: timeWidth,
                   child: Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Text(items[i].time, style: t.meta.copyWith(color: p.textDim)),
+                    child: Text(
+                      items[i].time,
+                      style: t.meta.copyWith(color: p.textDim),
+                    ),
                   ),
                 ),
                 SizedBox(
@@ -472,5 +501,6 @@ class _DotPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DotPainter old) => old.color != color || old.filled != filled;
+  bool shouldRepaint(_DotPainter old) =>
+      old.color != color || old.filled != filled;
 }

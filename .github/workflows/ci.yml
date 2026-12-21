@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  analyze-and-test:
+    name: analyze + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: 版本信息（排查 SDK 约束用）
+        run: flutter --version
+
+      - name: 拉依赖
+        run: flutter pub get
+
+      - name: 静态检查（零告警是发布门槛）
+        run: flutter analyze
+
+      - name: 单测（token 对拍 / 主题注册表 / 插件解析 / 磁盘往返）
+        run: flutter test --reporter expanded
+
+      # tokens 是跨框架唯一的契约文件：16 色槽顺序与 schema 不能悄悄变
+      - name: 校验 tokens 与 pubspec 版本一致、16 色槽齐全
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+
+          pub = open('pubspec.yaml', encoding='utf-8').read()
+          pv = re.search(r'^version:\s*(\S+)', pub, re.M).group(1)
+
+          tok = json.load(open('tokens/pixel_tokens.json', encoding='utf-8'))
+          tv = tok['version']
+          print(f'pubspec={pv} tokens={tv}')
+          if pv != tv:
+              sys.exit('版本不一致：pubspec 与 tokens/pixel_tokens.json 必须同步')
+
+          keys = tok['plugins']['colorKeys']
+          expected = ['bg0', 'bg1', 'bg2', 'border', 'borderSoft', 'text', 'textWeak',
+                      'textDim', 'hardShadow', 'accent', 'accentWeak', 'onAccent',
+                      'gold', 'green', 'red', 'bevel']
+          if keys != expected:
+              sys.exit(f'16 色槽的顺序是稳定契约，当前为 {keys}')
+
+          for th in tok['themes']:
+              missing = [k for k in expected if k not in th['colors']]
+              if missing:
+                  sys.exit(f'主题 {th["id"]} 缺色槽 {missing}')
+
+          print(f'tokens OK：{len(tok["themes"])} 套内置主题，16 色槽齐全')
+          PY

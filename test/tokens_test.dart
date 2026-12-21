@@ -39,7 +39,10 @@ void main() {
 
   test('主题数量与 id 顺序一致', () {
     final themes = (json['themes'] as List).cast<Map<String, dynamic>>();
-    expect(themes.map((t) => t['id']).toList(), PixelThemes.all.map((t) => t.id).toList());
+    expect(
+      themes.map((t) => t['id']).toList(),
+      PixelThemes.all.map((t) => t.id).toList(),
+    );
     expect(themes.map((t) => t['id']).toList(), PixelKit.themeIds);
   });
 
@@ -55,14 +58,34 @@ void main() {
       expect(colors['bg1'], hex(p.bg1), reason: '${t['id']}.bg1');
       expect(colors['bg2'], hex(p.bg2), reason: '${t['id']}.bg2');
       expect(colors['border'], hex(p.border), reason: '${t['id']}.border');
-      expect(colors['borderSoft'], hex(p.borderSoft), reason: '${t['id']}.borderSoft');
+      expect(
+        colors['borderSoft'],
+        hex(p.borderSoft),
+        reason: '${t['id']}.borderSoft',
+      );
       expect(colors['text'], hex(p.text), reason: '${t['id']}.text');
-      expect(colors['textWeak'], hex(p.textWeak), reason: '${t['id']}.textWeak');
+      expect(
+        colors['textWeak'],
+        hex(p.textWeak),
+        reason: '${t['id']}.textWeak',
+      );
       expect(colors['textDim'], hex(p.textDim), reason: '${t['id']}.textDim');
-      expect(colors['hardShadow'], hex(p.hardShadow), reason: '${t['id']}.hardShadow');
+      expect(
+        colors['hardShadow'],
+        hex(p.hardShadow),
+        reason: '${t['id']}.hardShadow',
+      );
       expect(colors['accent'], hex(p.accent), reason: '${t['id']}.accent');
-      expect(colors['accentWeak'], hex(p.accentWeak), reason: '${t['id']}.accentWeak');
-      expect(colors['onAccent'], hex(p.onAccent), reason: '${t['id']}.onAccent');
+      expect(
+        colors['accentWeak'],
+        hex(p.accentWeak),
+        reason: '${t['id']}.accentWeak',
+      );
+      expect(
+        colors['onAccent'],
+        hex(p.onAccent),
+        reason: '${t['id']}.onAccent',
+      );
       expect(colors['gold'], hex(p.gold), reason: '${t['id']}.gold');
       expect(colors['green'], hex(p.green), reason: '${t['id']}.green');
       expect(colors['red'], hex(p.red), reason: '${t['id']}.red');

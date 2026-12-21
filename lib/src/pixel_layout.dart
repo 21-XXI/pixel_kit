@@ -9,7 +9,12 @@ import 'pixel_widgets.dart';
 /// 所以尺寸口径比表单类更死：页签 26、面板头 22、状态栏 20，一律整数。
 
 class PixelTabItem {
-  const PixelTabItem(this.label, {this.icon, this.badge, this.closable = false});
+  const PixelTabItem(
+    this.label, {
+    this.icon,
+    this.badge,
+    this.closable = false,
+  });
 
   final String label;
   final List<String>? icon;
@@ -48,10 +53,7 @@ class PixelTabBar extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: 0,
-            child: SizedBox(
-              height: 1,
-              child: ColoredBox(color: p.borderSoft),
-            ),
+            child: SizedBox(height: 1, child: ColoredBox(color: p.borderSoft)),
           ),
           Row(
             children: [
@@ -105,9 +107,7 @@ class _TabState extends State<_Tab> {
   Widget build(BuildContext context) {
     final p = PixelTheme.paletteOf(context);
     final t = PixelType.of(context);
-    final fg = widget.active
-        ? p.text
-        : (_hover ? p.textWeak : p.textDim);
+    final fg = widget.active ? p.text : (_hover ? p.textWeak : p.textDim);
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hover = true),
@@ -141,10 +141,13 @@ class _TabState extends State<_Tab> {
                         const SizedBox(width: 6),
                         GestureDetector(
                           onTap: widget.onClose,
-                          child: PixelDots(
-                            const ['#..#', '.#..', '..#.', '.#..', '#..#'],
-                            color: p.textDim,
-                          ),
+                          child: PixelDots(const [
+                            '#..#',
+                            '.#..',
+                            '..#.',
+                            '.#..',
+                            '#..#',
+                          ], color: p.textDim),
                         ),
                       ],
                     ],
@@ -235,7 +238,11 @@ class PixelStatusBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Center(child: w),
     );
-    Widget sep() => SizedBox(width: 1, height: height - 8, child: ColoredBox(color: p.borderSoft));
+    Widget sep() => SizedBox(
+      width: 1,
+      height: height - 8,
+      child: ColoredBox(color: p.borderSoft),
+    );
 
     Widget text(String s, [TextStyle? st]) => Text(s, style: st ?? t.meta);
 
@@ -332,15 +339,16 @@ class _PixelSplitterState extends State<PixelSplitter> {
       child: ColoredBox(color: line),
     );
     return MouseRegion(
-      cursor: v ? SystemMouseCursors.resizeColumn : SystemMouseCursors.resizeRow,
+      cursor: v
+          ? SystemMouseCursors.resizeColumn
+          : SystemMouseCursors.resizeRow,
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onHorizontalDragStart: v ? (_) => setState(() => _drag = true) : null,
         onHorizontalDragEnd: v ? (_) => setState(() => _drag = false) : null,
-        onHorizontalDragUpdate:
-            v ? (d) => widget.onDrag(d.delta.dx) : null,
+        onHorizontalDragUpdate: v ? (d) => widget.onDrag(d.delta.dx) : null,
         onVerticalDragStart: v ? null : (_) => setState(() => _drag = true),
         onVerticalDragEnd: v ? null : (_) => setState(() => _drag = false),
         onVerticalDragUpdate: v ? null : (d) => widget.onDrag(d.delta.dy),

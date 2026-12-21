@@ -59,9 +59,7 @@ class PixelCalendar extends StatelessWidget {
                 onPressed: onPrev,
               ),
               Expanded(
-                child: Center(
-                  child: Text('$year 年 $month 月', style: t.label),
-                ),
+                child: Center(child: Text('$year 年 $month 月', style: t.label)),
               ),
               PixelIconButton(
                 icon: PixelIcons.chevronRight,
@@ -129,16 +127,14 @@ class PixelCalendar extends StatelessWidget {
     return GestureDetector(
       onTap: onDayTap == null ? null : () => onDayTap!(day),
       child: MouseRegion(
-        cursor: onDayTap == null ? SystemMouseCursors.basic : SystemMouseCursors.click,
+        cursor: onDayTap == null
+            ? SystemMouseCursors.basic
+            : SystemMouseCursors.click,
         child: SizedBox(
           width: cellWidth,
           height: cellHeight,
           child: CustomPaint(
-            painter: PixelPanelPainter(
-              fill: fill,
-              border: border,
-              corner: 1,
-            ),
+            painter: PixelPanelPainter(fill: fill, border: border, corner: 1),
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -226,7 +222,13 @@ class _DiaryTileState extends State<DiaryTile> {
                 ),
               ),
               if (widget.selected)
-                Positioned(left: 0, top: 4, bottom: 4, width: 2, child: ColoredBox(color: p.accent)),
+                Positioned(
+                  left: 0,
+                  top: 4,
+                  bottom: 4,
+                  width: 2,
+                  child: ColoredBox(color: p.accent),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 5, 6, 5),
                 child: Column(

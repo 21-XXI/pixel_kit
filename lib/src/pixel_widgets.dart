@@ -87,11 +87,7 @@ class _PixelButtonState extends State<PixelButton> {
         p.isDark ? p.accentWeak : p.border,
         p.onAccent,
       ),
-      PixelButtonKind.normal => (
-        _hover ? p.bg1 : p.bg2,
-        p.border,
-        p.text,
-      ),
+      PixelButtonKind.normal => (_hover ? p.bg1 : p.bg2, p.border, p.text),
       PixelButtonKind.ghost => (
         _hover ? p.bg2 : const Color(0x00000000),
         _hover ? p.borderSoft : null,
@@ -140,7 +136,11 @@ class _PixelButtonState extends State<PixelButton> {
               // expand 时铺满；否则用 widthFactor 收缩，避免在 Wrap / Column 里被拉满
               child: widget.expand
                   ? Center(child: content)
-                  : Align(alignment: Alignment.center, widthFactor: 1, child: content),
+                  : Align(
+                      alignment: Alignment.center,
+                      widthFactor: 1,
+                      child: content,
+                    ),
             ),
           ),
         ),
@@ -180,12 +180,8 @@ class _PixelIconButtonState extends State<PixelIconButton> {
   Widget build(BuildContext context) {
     final p = PixelTheme.paletteOf(context);
     final active = widget.selected;
-    final fill = active
-        ? p.accent
-        : (_hover ? p.bg2 : const Color(0x00000000));
-    final fg = active
-        ? p.onAccent
-        : (_hover ? p.text : p.textWeak);
+    final fill = active ? p.accent : (_hover ? p.bg2 : const Color(0x00000000));
+    final fg = active ? p.onAccent : (_hover ? p.text : p.textWeak);
 
     final button = MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -329,7 +325,12 @@ class PixelTag extends StatelessWidget {
 }
 
 class PixelDivider extends StatelessWidget {
-  const PixelDivider({super.key, this.color, this.dashed = false, this.indent = 0});
+  const PixelDivider({
+    super.key,
+    this.color,
+    this.dashed = false,
+    this.indent = 0,
+  });
 
   final Color? color;
   final bool dashed;

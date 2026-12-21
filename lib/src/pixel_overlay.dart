@@ -88,13 +88,16 @@ class PixelOverlayHostState extends State<PixelOverlayHost> {
                 onTap: () => hide(),
                 child: _center
                     ? ColoredBox(
-                        color: PixelTheme.paletteOf(context).bg0.withValues(alpha: 0.55),
+                        color: PixelTheme.paletteOf(context).bg0
+                            .withValues(alpha: 0.55),
                       )
                     : const SizedBox.expand(),
               ),
             ),
             if (_center)
-              Positioned.fill(child: Align(alignment: Alignment.center, child: _entry!))
+              Positioned.fill(
+                child: Align(alignment: Alignment.center, child: _entry!),
+              )
             else
               Positioned(left: _at.dx, top: _at.dy, child: _entry!),
           ],
@@ -123,7 +126,11 @@ class PixelOverlayHostState extends State<PixelOverlayHost> {
 }
 
 class PixelOverlayScope extends InheritedWidget {
-  const PixelOverlayScope({super.key, required this.host, required super.child});
+  const PixelOverlayScope({
+    super.key,
+    required this.host,
+    required super.child,
+  });
 
   final PixelOverlayHostState host;
 
@@ -135,7 +142,8 @@ abstract final class PixelOverlay {
   const PixelOverlay._();
 
   static PixelOverlayHostState of(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType<PixelOverlayScope>();
+    final scope = context
+        .dependOnInheritedWidgetOfExactType<PixelOverlayScope>();
     assert(scope != null, '页面里没有 PixelOverlayHost，浮层无处可挂');
     return scope!.host;
   }

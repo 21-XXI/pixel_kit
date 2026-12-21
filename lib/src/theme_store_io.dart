@@ -10,17 +10,25 @@ class FileThemeStore implements PixelThemeStore {
 
   /// 给不便算路径的宿主用：`%LOCALAPPDATA%\MDiary\theme_plugins.json`（Windows）
   /// 或 `~/.local/share/mdiary/theme_plugins.json`（Linux / macOS 用 Application Support）。
-  factory FileThemeStore.appData({String app = 'mdiary', String file = 'theme_plugins.json'}) {
+  factory FileThemeStore.appData({
+    String app = 'mdiary',
+    String file = 'theme_plugins.json',
+  }) {
     final env = Platform.environment;
     final String base;
     if (Platform.isWindows) {
       base = env['LOCALAPPDATA'] ?? env['APPDATA'] ?? Directory.current.path;
     } else if (Platform.isMacOS) {
-      base = '${env['HOME'] ?? Directory.current.path}/Library/Application Support';
+      base =
+          '${env['HOME'] ?? Directory.current.path}/Library/Application Support';
     } else {
-      base = env['XDG_DATA_HOME'] ?? '${env['HOME'] ?? Directory.current.path}/.local/share';
+      base =
+          env['XDG_DATA_HOME'] ??
+          '${env['HOME'] ?? Directory.current.path}/.local/share';
     }
-    return FileThemeStore('$base${Platform.pathSeparator}$app${Platform.pathSeparator}$file');
+    return FileThemeStore(
+      '$base${Platform.pathSeparator}$app${Platform.pathSeparator}$file',
+    );
   }
 
   final File _file;

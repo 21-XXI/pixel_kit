@@ -19,8 +19,8 @@ import 'theme_store_base.dart';
 /// 完全不知道「主题是插件」这件事——这是能随时卸载的前提。
 class PixelThemeManager extends ChangeNotifier {
   PixelThemeManager({required PixelThemeStore store, PixelThemeSpec? fallback})
-      : _store = store,
-        _fallback = fallback ?? PixelThemes.paper;
+    : _store = store,
+      _fallback = fallback ?? PixelThemes.paper;
 
   final PixelThemeStore _store;
 
@@ -94,7 +94,9 @@ class PixelThemeManager extends ChangeNotifier {
   /// 装一个插件。返回 null 表示成功，否则是失败原因（可直接展示）。
   Future<String?> install(PixelThemePlugin plugin) async {
     if (isBuiltin(plugin.id)) return 'id "${plugin.id}" 与内置主题冲突';
-    if (_installed.any((p) => p.id == plugin.id)) return '主题 "${plugin.name}" 已经装过了';
+    if (_installed.any((p) => p.id == plugin.id)) {
+      return '主题 "${plugin.name}" 已经装过了';
+    }
     if (!PixelThemes.register(plugin.spec)) return 'id "${plugin.id}" 已被占用';
 
     _installed.add(plugin);

@@ -10,13 +10,7 @@ import 'pixel_widgets.dart';
 /// 表单类像素控件：复选、单选、开关、下拉、滑块、进度、步进。
 /// 尺寸全部是美术像素整数，反馈靠「位移 1px / 填充反色」，不做插值动画。
 
-const List<String> _tick = [
-  '....#',
-  '...##',
-  '#.##.',
-  '###..',
-  '.#...',
-];
+const List<String> _tick = ['....#', '...##', '#.##.', '###..', '.#...'];
 
 /// 复选框：选中＝主色填充 + 反白勾，未选＝空框。
 class PixelCheckbox extends StatelessWidget {
@@ -199,7 +193,9 @@ class PixelSwitch extends StatelessWidget {
                   child: CustomPaint(
                     painter: PixelPanelPainter(
                       fill: value ? p.accent : p.borderSoft,
-                      border: value ? (p.isDark ? p.accentWeak : p.border) : p.border,
+                      border: value
+                          ? (p.isDark ? p.accentWeak : p.border)
+                          : p.border,
                       corner: 0,
                     ),
                   ),
@@ -258,7 +254,9 @@ class _PixelSliderState extends State<PixelSlider> {
     final p = PixelTheme.paletteOf(context);
     final enabled = widget.enabled && widget.onChanged != null;
     final span = widget.max - widget.min;
-    final t = span == 0 ? 0.0 : ((widget.value - widget.min) / span).clamp(0.0, 1.0);
+    final t = span == 0
+        ? 0.0
+        : ((widget.value - widget.min) / span).clamp(0.0, 1.0);
 
     return LayoutBuilder(
       builder: (context, c) {
@@ -272,7 +270,9 @@ class _PixelSliderState extends State<PixelSlider> {
           onHorizontalDragStart: (d) => _emit(d.localPosition.dx, w),
           onHorizontalDragUpdate: (d) => _emit(d.localPosition.dx, w),
           child: MouseRegion(
-            cursor: enabled ? SystemMouseCursors.resizeLeftRight : SystemMouseCursors.basic,
+            cursor: enabled
+                ? SystemMouseCursors.resizeLeftRight
+                : SystemMouseCursors.basic,
             child: SizedBox(
               height: 14,
               child: CustomPaint(
@@ -347,7 +347,10 @@ class _SliderPainter extends CustomPainter {
     paint.color = track;
     canvas.drawRect(Rect.fromLTWH(3, y, size.width - 6, 2), paint);
     paint.color = fill;
-    canvas.drawRect(Rect.fromLTWH(3, y, (progress - 3).clamp(0.0, size.width - 6), 2), paint);
+    canvas.drawRect(
+      Rect.fromLTWH(3, y, (progress - 3).clamp(0.0, size.width - 6), 2),
+      paint,
+    );
   }
 
   @override
@@ -407,7 +410,11 @@ class _PixelProgressState extends State<PixelProgress> {
     return SizedBox(
       height: widget.height,
       child: CustomPaint(
-        painter: PixelPanelPainter(fill: p.bg2, border: p.borderSoft, corner: 1),
+        painter: PixelPanelPainter(
+          fill: p.bg2,
+          border: p.borderSoft,
+          corner: 1,
+        ),
         child: LayoutBuilder(
           builder: (context, c) {
             final inner = c.maxWidth - 4;
@@ -416,8 +423,8 @@ class _PixelProgressState extends State<PixelProgress> {
             final lit = count == 0
                 ? 0
                 : v == null
-                    ? 3
-                    : (v.clamp(0.0, 1.0) * count).round();
+                ? 3
+                : (v.clamp(0.0, 1.0) * count).round();
             final start = v == null ? _phase % (count + 3) - 3 : 0;
 
             return Stack(
@@ -431,7 +438,9 @@ class _PixelProgressState extends State<PixelProgress> {
                       height: widget.height - 6,
                       child: ColoredBox(
                         color: v == null
-                            ? (i >= start && i < start + 3 ? p.accent : p.borderSoft)
+                            ? (i >= start && i < start + 3
+                                  ? p.accent
+                                  : p.borderSoft)
                             : (i < lit ? p.accent : p.borderSoft),
                       ),
                     ),
@@ -507,15 +516,23 @@ class PixelStepper extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        cell('−', canMinus && onChanged != null ? () => onChanged!(value - step) : null),
+        cell(
+          '−',
+          canMinus && onChanged != null ? () => onChanged!(value - step) : null,
+        ),
         Container(
           width: width,
           height: 18,
-          decoration: BoxDecoration(border: Border.all(color: p.borderSoft, width: 1)),
+          decoration: BoxDecoration(
+            border: Border.all(color: p.borderSoft, width: 1),
+          ),
           alignment: Alignment.center,
           child: Text('$value', style: t.label),
         ),
-        cell('+', canPlus && onChanged != null ? () => onChanged!(value + step) : null),
+        cell(
+          '+',
+          canPlus && onChanged != null ? () => onChanged!(value + step) : null,
+        ),
       ],
     );
   }
@@ -638,7 +655,11 @@ class _PixelDropdownState<T> extends State<PixelDropdown<T>> {
 }
 
 class _MenuRow extends StatefulWidget {
-  const _MenuRow({required this.label, required this.selected, required this.onTap});
+  const _MenuRow({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
 
   final String label;
   final bool selected;
@@ -671,7 +692,11 @@ class _MenuRowState extends State<_MenuRow> {
               SizedBox(
                 width: 8,
                 child: widget.selected
-                    ? SizedBox(width: 4, height: 4, child: ColoredBox(color: p.accent))
+                    ? SizedBox(
+                        width: 4,
+                        height: 4,
+                        child: ColoredBox(color: p.accent),
+                      )
                     : null,
               ),
               const SizedBox(width: 4),
