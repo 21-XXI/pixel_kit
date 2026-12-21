@@ -9,15 +9,16 @@ on:
   workflow_dispatch:
 
 jobs:
+  # 门禁：按 README 声明的 SDK 线（3.47.x == 3.24+ 以上的稳定线）跑，红就是真红
   analyze-and-test:
-    name: analyze + test
+    name: analyze + test (3.47.x)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: '3.47.x'
           cache: true
 
       - name: 版本信息（排查 SDK 约束用）
@@ -61,3 +62,22 @@ jobs:
 
           print(f'tokens OK：{len(tok["themes"])} 套内置主题，16 色槽齐全')
           PY
+
+  # 探路：跑最新 stable，只为提前发现上游破坏性变更，不挡发布
+  upstream-stable:
+    name: upstream stable (allowed to fail)
+    if: github.event_name != 'pull_request'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze || echo "::warning::上游 stable 出现告警，记入下一版迁移清单"
+      - run: flutter test
