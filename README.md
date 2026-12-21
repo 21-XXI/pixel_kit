@@ -122,8 +122,13 @@ release 编译出图通过。可执行检查：`tool/check_boundary.py --strict`
 ```bash
 flutter pub get
 flutter test          # 24 例：token 对拍 + 主题注册表 + 插件解析 + 磁盘往返
-flutter analyze       # 零告警是发布门槛
+flutter analyze       # 零告警是发布门槛（flutter_lints 标准集）
 ```
+
+CI（`.github/workflows/ci.yml`）两个作业：
+
+- **门禁** `analyze + test (3.47.x)`：钉在 3.47.x 稳定线跑 analyze / test / tokens 契约校验，红就是红。
+- **探路** `upstream stable`：跑最新 stable，只出 warning 不挡发布，用来提前收上游破坏性变更。
 
 ## 目录
 
@@ -164,3 +169,4 @@ tokens/pixel_tokens.json    与框架无关的视觉 token（含 plugins 段）
 - 主题只换颜色（`edge`、`devicePixelsPerArt` 可换）；形状/尺寸/字号故意不可换，换得越多越难保证 45 件不糊。
 - 字体资产不进包：字体归宿主 app 注册，库只认家族名（`PixelType.fontFamilyOverride`）。
 - 触摸端命中区偏细（桌面口径 24 高），上手指建议把命中区抬到 32。
+- **上游待迁移（2026-12 记）**：Flutter 3.50 起 `package:flutter/material.dart` 被标记为 deprecated，官方指向 `package:material_ui/material_ui.dart`。本库目前照用 `material.dart`，在 3.47.x 上零告警、在 3.50 上只有 13 条 info 级弃用提示（测试全部通过）。迁移放到 2.0，届时同步抬 SDK 下限。
