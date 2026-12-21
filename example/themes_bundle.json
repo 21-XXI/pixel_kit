@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "themes": [
+    {
+      "schema": 1,
+      "id": "user-moss",
+      "name": "苔绿",
+      "author": "pixel_kit 示例",
+      "description": "纸墨底子换苔绿主色，像旧笔记本里夹了一片叶子",
+      "isDark": false,
+      "edge": "line",
+      "devicePixelsPerArt": 2,
+      "colors": {
+        "bg0": "#E5E3D2",
+        "bg1": "#F3F2E5",
+        "bg2": "#FBFAF0",
+        "border": "#33412F",
+        "borderSoft": "#CFCEB6",
+        "text": "#20261D",
+        "textWeak": "#57614F",
+        "textDim": "#8A9384",
+        "hardShadow": "#BCBBA0",
+        "accent": "#4A6B3A",
+        "accentWeak": "#B9C9A6",
+        "onAccent": "#FBFAF0",
+        "gold": "#B8873A",
+        "green": "#3F7A45",
+        "red": "#A9503C",
+        "bevel": "#FFFFFF"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "user-ember",
+      "name": "余烬",
+      "author": "pixel_kit 示例",
+      "description": "暗屏配暖橙，像掌机屏幕在夜里泛出的余温",
+      "isDark": true,
+      "edge": "line",
+      "devicePixelsPerArt": 2,
+      "colors": {
+        "bg0": "#0B0708",
+        "bg1": "#15100F",
+        "bg2": "#1F1815",
+        "border": "#6E3A2C",
+        "borderSoft": "#33221C",
+        "text": "#E8D8CF",
+        "textWeak": "#B6988A",
+        "textDim": "#7A6055",
+        "hardShadow": "#050303",
+        "accent": "#F08A57",
+        "accentWeak": "#4A2C1E",
+        "onAccent": "#140A06",
+        "gold": "#E9B25E",
+        "green": "#7FBF86",
+        "red": "#E2685C",
+        "bevel": "#5A3226"
+      }
+    }
+  ]
+}

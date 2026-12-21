@@ -1,0 +1,176 @@
+{
+  "$comment": "pixel_kit 视觉 token · 与框架无关。Flutter 版由 test/tokens_test.dart 与 PixelPalette/Px/PixelType 逐项对拍；其他栈（Qt/Rust/Unity/Web）直接读本文件实现薄层。改这里必须同时改 pixel_theme.dart，否则测试红。",
+  "version": "1.0.0",
+  "unit": "art-pixel（美术像素，整数）",
+  "grid": {
+    "line": 1,
+    "g1": 2,
+    "g2": 4,
+    "g3": 6,
+    "g4": 8,
+    "g5": 12,
+    "g6": 16,
+    "g7": 24,
+    "shadowOffset": 2,
+    "cornerStep": 2,
+    "fontSize": 12,
+    "titleFontSize": 24
+  },
+  "controlHeights": [
+    16,
+    18,
+    20,
+    22,
+    24
+  ],
+  "lineHeights": [
+    16,
+    18,
+    20,
+    24
+  ],
+  "indent": 12,
+  "structure": {
+    "tabBarHeight": 26,
+    "panelHeaderHeight": 22,
+    "statusBarHeight": 20,
+    "sidePanelWidth": 196,
+    "sidePanelCollapsedWidth": 28,
+    "splitterHitArea": 5,
+    "splitterLine": 1,
+    "menuBarHeight": 22,
+    "badgeMaxDigits": 2
+  },
+  "type": {
+    "unitsPerEm": 24,
+    "artPixelsPerEm": 2,
+    "latinAdvanceUnits": 12,
+    "glyphBox": [
+      5,
+      7
+    ],
+    "ascentUnits": 18,
+    "descentUnits": 6,
+    "lineBoxUnits": 24,
+    "lineHeight": {
+      "body": 1.6,
+      "label": 1.2,
+      "title": 1.0
+    }
+  },
+  "themes": [
+    {
+      "id": "paper",
+      "name": "纸墨手账",
+      "isDark": false,
+      "edge": "line",
+      "devicePixelsPerArt": 2,
+      "colors": {
+        "bg0": "#E4DECD",
+        "bg1": "#F6F1E4",
+        "bg2": "#FFFCF3",
+        "border": "#3A3548",
+        "borderSoft": "#D2CAB4",
+        "text": "#242130",
+        "textWeak": "#5D5869",
+        "textDim": "#8C8797",
+        "hardShadow": "#BDB49B",
+        "accent": "#2F5C8C",
+        "accentWeak": "#A9C1DA",
+        "onAccent": "#FFFCF3",
+        "gold": "#C4862A",
+        "green": "#3E7A52",
+        "red": "#B0473D",
+        "bevel": "#FFFFFF"
+      }
+    },
+    {
+      "id": "code",
+      "name": "暗屏掌机",
+      "isDark": true,
+      "edge": "line",
+      "devicePixelsPerArt": 2,
+      "colors": {
+        "bg0": "#080C0A",
+        "bg1": "#11171A",
+        "bg2": "#19211D",
+        "border": "#41725A",
+        "borderSoft": "#25342B",
+        "text": "#D8E8D6",
+        "textWeak": "#95B39C",
+        "textDim": "#5E7A66",
+        "hardShadow": "#030605",
+        "accent": "#6FE08A",
+        "accentWeak": "#234534",
+        "onAccent": "#07120A",
+        "gold": "#E8B454",
+        "green": "#6FE08A",
+        "red": "#E2645C",
+        "bevel": "#35604A"
+      }
+    },
+    {
+      "id": "slate",
+      "name": "冷白蓝图",
+      "isDark": false,
+      "edge": "line",
+      "devicePixelsPerArt": 2,
+      "colors": {
+        "bg0": "#DCE1E6",
+        "bg1": "#EEF1F4",
+        "bg2": "#F9FBFC",
+        "border": "#2C343C",
+        "borderSoft": "#C2CAD2",
+        "text": "#1B2128",
+        "textWeak": "#4E5862",
+        "textDim": "#7B858E",
+        "hardShadow": "#AEB6BF",
+        "accent": "#22648A",
+        "accentWeak": "#A6C7D9",
+        "onAccent": "#F9FBFC",
+        "gold": "#A9761F",
+        "green": "#2E6B4C",
+        "red": "#A5443B",
+        "bevel": "#FFFFFF"
+      }
+    }
+  ],
+  "plugins": {
+    "schema": 1,
+    "storeFile": "theme_plugins.json",
+    "storeSchema": 1,
+    "colorKeys": [
+      "bg0",
+      "bg1",
+      "bg2",
+      "border",
+      "borderSoft",
+      "text",
+      "textWeak",
+      "textDim",
+      "hardShadow",
+      "accent",
+      "accentWeak",
+      "onAccent",
+      "gold",
+      "green",
+      "red",
+      "bevel"
+    ],
+    "idPattern": "^[a-z0-9][a-z0-9_-]{1,31}$",
+    "maxNameLength": 16,
+    "bundleKeys": [
+      "themes"
+    ],
+    "note": "插件 = 单主题对象，或 {\"schema\":1,\"themes\":[...]}；色槽顺序与 themes[].colors 一致"
+  },
+  "motion": {
+    "switch": "PixelMotion.reduceMotion",
+    "affects": [
+      "PixelSkeleton",
+      "PixelLoader",
+      "PixelProgress(indeterminate)"
+    ],
+    "note": "装饰性动画总开关；截图回归与系统\"减少动态效果\"用"
+  }
+}
