@@ -97,6 +97,12 @@ PixelCard(
 
 另有 `PixelCalendar` 与 `DiaryTile`（半通用，宿主可只取日历那半）。表里是去掉 `*Item` / `*Host` 辅助类型后的控件口径——**45 件，8 类**。
 
+### 灌真实数据长什么样
+
+![MDiary 真实日记](docs/screenshots/diary-real.png)
+
+<sub>MDiary 的真实日记库（该本 14 篇）直接灌进控件：左栏月历 + 列表，右栏编辑器。像素化之后行高、字宽仍然压在 12px 网格上，正文该有的呼吸感没丢。</sub>
+
 ## 主题插件：一份 JSON 就是一套皮肤
 
 ![主题管理台](docs/screenshots/theme-console.png)
