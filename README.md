@@ -19,7 +19,7 @@
 dependencies:
   pixel_kit:
     git:
-      url: https://github.com/XXI/pixel_kit.git
+      url: https://github.com/21-XXI/pixel_kit.git
       ref: v1.0.0
 # 本地联调改用 path:
 #   pixel_kit:

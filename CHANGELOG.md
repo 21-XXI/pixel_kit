@@ -34,7 +34,7 @@
   dependencies:
     pixel_kit:
       git:
-        url: https://github.com/<you>/pixel_kit.git
+        url: https://github.com/21-XXI/pixel_kit.git
         ref: v1.0.0
   ```
 - 零第三方运行时依赖；字体资产不放包里（字体归宿主 app 注册，库只认家族名）。

@@ -1,7 +1,7 @@
 name: pixel_kit
 description: 跨端像素风 UI 控件库与主题库：16 色槽主题注册表、整数缩放画布、45 件像素控件、可装卸主题插件，零第三方依赖。
-homepage: https://github.com/XXI/pixel_kit
-repository: https://github.com/XXI/pixel_kit
+homepage: https://github.com/21-XXI/pixel_kit
+repository: https://github.com/21-XXI/pixel_kit
 version: 1.0.0
 
 environment:
